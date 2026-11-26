@@ -1,0 +1,37 @@
+# Quartus generated files
+db/
+incremental_db/
+output_files/
+.qsys_edit/
+*.qws
+*.qdf
+*.sof
+*.pof
+*.jic
+
+# Simulation and test output
+work/
+sim_build/
+transcript
+vsim.wlf
+*.vcd
+*.fst
+*.wlf
+*.vvp
+results.xml
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local build output and OS metadata
+/build/
+.DS_Store
+Thumbs.db
