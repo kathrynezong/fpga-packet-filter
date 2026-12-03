@@ -1,4 +1,6 @@
 # Quartus generated files
+/fpga/c5_pin_model_dump.txt
+/fpga/*.qsf.bak
 db/
 incremental_db/
 output_files/
