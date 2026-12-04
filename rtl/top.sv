@@ -3,13 +3,24 @@ module top #(
 ) (
     input  logic       CLOCK_50,
     input  logic [0:0] KEY,
-    output logic [0:0] LEDR
+    output logic [0:0] LEDR,
+    input  logic [0:0] GPIO_0,
+    output logic [0:0] UART_TX
 );
     localparam int COUNTER_WIDTH = (TOGGLE_CYCLES > 1) ? $clog2(TOGGLE_CYCLES) : 1;
     localparam logic [COUNTER_WIDTH-1:0] LAST_COUNT = COUNTER_WIDTH'(TOGGLE_CYCLES - 1);
 
     logic [1:0] reset_release;
     logic [COUNTER_WIDTH-1:0] count;
+
+    uart_echo echo (
+        .clk(CLOCK_50),
+        .reset_n(reset_release[1]),
+        .rx(GPIO_0[0]),
+        .tx(UART_TX[0]),
+        .framing_error(),
+        .overflow()
+    );
 
     // Assert reset on button press and synchronize its release to CLOCK_50.
     always_ff @(posedge CLOCK_50 or negedge KEY[0]) begin
