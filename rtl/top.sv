@@ -1,5 +1,6 @@
 module top #(
-    parameter int unsigned TOGGLE_CYCLES = 25_000_000
+    parameter int unsigned TOGGLE_CYCLES = 25_000_000,
+    parameter bit FRAMED_ECHO = 1'b1
 ) (
     input  logic       CLOCK_50,
     input  logic [0:0] KEY,
@@ -13,14 +14,20 @@ module top #(
     logic [1:0] reset_release;
     logic [COUNTER_WIDTH-1:0] count;
 
-    uart_echo echo (
-        .clk(CLOCK_50),
-        .reset_n(reset_release[1]),
-        .rx(GPIO_0[0]),
-        .tx(UART_TX[0]),
-        .framing_error(),
-        .overflow()
-    );
+    generate
+        if (FRAMED_ECHO) begin : framed_mode
+            uart_frame_echo echo (
+                .clk(CLOCK_50), .reset_n(reset_release[1]),
+                .rx(GPIO_0[0]), .tx(UART_TX[0])
+            );
+        end else begin : byte_mode
+            uart_echo echo (
+                .clk(CLOCK_50), .reset_n(reset_release[1]),
+                .rx(GPIO_0[0]), .tx(UART_TX[0]),
+                .framing_error(), .overflow()
+            );
+        end
+    endgenerate
 
     // Assert reset on button press and synchronize its release to CLOCK_50.
     always_ff @(posedge CLOCK_50 or negedge KEY[0]) begin

@@ -13,7 +13,7 @@ module top_tb;
 
     always #10 clk = ~clk;
 
-    top #(.TOGGLE_CYCLES(TOGGLE_CYCLES)) dut (
+    top #(.TOGGLE_CYCLES(TOGGLE_CYCLES), .FRAMED_ECHO(1'b0)) dut (
         .CLOCK_50(clk),
         .KEY(key),
         .LEDR(led),

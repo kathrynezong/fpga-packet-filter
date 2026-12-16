@@ -44,6 +44,7 @@ set_global_assignment -name PROJECT_CREATION_TIME_DATE "22:39:44  NOVEMBER 25, 2
 set_global_assignment -name LAST_QUARTUS_VERSION "18.1.0 Lite Edition"
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/top.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/uart_echo.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/uart_frame_echo.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/uart_rx.sv
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/uart_tx.sv
 set_global_assignment -name SDC_FILE DE1_SoC.sdc
